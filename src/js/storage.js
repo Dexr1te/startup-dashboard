@@ -28,7 +28,7 @@ export async function loadUserData() {
     const overview = {
       totalUsers: startup.totalUsers,
       monthlyRevenue: startup.monthlyRevenue,
-      growthRate: startup.growth,
+      growthRate: startup.growthRate,
       burnRate: startup.burnRate
     };
 
