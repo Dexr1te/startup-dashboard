@@ -22,7 +22,6 @@ export async function loadUserData() {
 
     const data = userDoc.data();
 
-    // Данные лежат в data.startup
     const startup = data.startup || {};
 
     const overview = {
@@ -39,11 +38,32 @@ export async function loadUserData() {
       history: startup.history || { daily: [], weekly: [], monthly: [] }
     };
 
+    const rawRevenue = startup.revenue || {};
+
     const revenue = {
-      income: startup.income || 0,
-      expenses: startup.expenses || 0,
-      profit: startup.profit || 0,
-      mrr: startup.mrr || 0
+      income: Number(rawRevenue.income || 0),
+      expenses: Number(rawRevenue.expenses || 0),
+      profit:
+        rawRevenue.profit !== undefined
+          ? Number(rawRevenue.profit)
+          : Number(rawRevenue.income || 0) - Number(rawRevenue.expenses || 0),
+
+      mrr:
+        rawRevenue.mrr !== undefined
+          ? Number(rawRevenue.mrr)
+          : Math.max(
+              0,
+              (Number(rawRevenue.income || 0) -
+                Number(rawRevenue.expenses || 0)) / 12
+            ),
+
+      categories: Array.isArray(rawRevenue.categories)
+        ? rawRevenue.categories
+        : ["Sales", "Marketing", "R&D", "Other"],
+
+      transactions: Array.isArray(rawRevenue.transactions)
+        ? rawRevenue.transactions
+        : []
     };
 
     const product = {
@@ -52,7 +72,6 @@ export async function loadUserData() {
       tasks: startup.tasks || []
     };
 
-    // Сохраняем в localStorage для использования в dashboard
     localStorage.setItem('overview', JSON.stringify(overview));
     localStorage.setItem('growth', JSON.stringify(growth));
     localStorage.setItem('revenue', JSON.stringify(revenue));
@@ -66,5 +85,4 @@ export async function loadUserData() {
   }
 }
 
-// Вызов функции для загрузки данных
 loadUserData();

@@ -6,7 +6,6 @@ $(document).ready(function () {
     return;
   }
 
-  // ===== KPI =====
   $('#activeUsers span:first').text(growth.activeUsers);
   $('#inactiveUsers').text(growth.inactiveUsers);
 
@@ -14,7 +13,6 @@ $(document).ready(function () {
   $('#activeRate').text(Math.round((growth.activeUsers / total) * 100));
   $('#activeChange').text('↑ 8%');
 
-  // ===== Sources =====
   $('#sourcesList').empty();
   $('#sourceFilter').empty().append('<option value="all">All Sources</option>');
 
@@ -31,7 +29,6 @@ $(document).ready(function () {
     `);
   });
 
-  // ===== Tabs =====
   $('.tab-btn').on('click', function () {
     $('.tab-btn').removeClass('bg-green-900 text-green-400');
     $(this).addClass('bg-green-900 text-green-400');
@@ -40,7 +37,6 @@ $(document).ready(function () {
     renderChart(growth.history[period]);
   });
 
-  // ===== Chart Render =====
   function renderChart(data) {
     const chart = $('#growthChart');
     chart.empty();
@@ -59,6 +55,5 @@ $(document).ready(function () {
     });
   }
 
-  // Initial render
   renderChart(growth.history.daily);
 });

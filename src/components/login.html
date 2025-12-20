@@ -5,29 +5,37 @@
   <title>Sign In</title>
   <link rel="stylesheet" href="../style.css">
 </head>
-<body class="bg-gray-900 flex items-center justify-center h-screen text-gray-100">
+<body class="h-screen flex">
 
-  <div class="bg-gray-800 p-8 rounded-xl w-80 shadow-lg">
-    <h1 class="text-2xl font-bold text-green-400 mb-6 text-center">
-      Startup KPI
-    </h1>
+  <!-- Левая половина: фон -->
+  <div class="hidden md:flex w-3/5 bg-linear-to-br from-green-600 to-blue-900 items-center justify-center">
+    <h1 class="text-white text-4xl font-bold animate-pulse">Welcome to Startup KPI Dashboard</h1>
+  </div>
 
-    <input id="email"
-           type="email"
-           placeholder="Email"
-           class="w-full mb-3 px-4 py-2 rounded bg-gray-700 focus:outline-none">
+  <!-- Правая половина: login форма -->
+  <div class="flex w-full md:w-2/5 bg-gray-900 items-center justify-center">
+    <div class="bg-gray-800 p-10 rounded-2xl shadow-xl w-4/5">
+      <h1 class="text-3xl font-bold text-green-400 mb-6 text-center">
+        Sign In
+      </h1>
 
-    <input id="password"
-           type="password"
-           placeholder="Password"
-           class="w-full mb-4 px-4 py-2 rounded bg-gray-700 focus:outline-none">
+      <input id="email"
+             type="email"
+             placeholder="Email"
+             class="w-full mb-4 px-4 py-3 rounded-lg bg-gray-700 focus:outline-none focus:ring-2 focus:ring-green-400">
 
-    <button id="loginBtn"
-            class="w-full bg-green-500 hover:bg-green-600 text-black font-semibold py-2 rounded">
-      Sign In
-    </button>
+      <input id="password"
+             type="password"
+             placeholder="Password"
+             class="w-full mb-6 px-4 py-3 rounded-lg bg-gray-700 focus:outline-none focus:ring-2 focus:ring-green-400">
 
-    <p id="error" class="text-red-400 text-sm mt-3 text-center hidden"></p>
+      <button id="loginBtn"
+              class="w-full bg-green-500 hover:bg-green-600 text-black font-semibold py-3 rounded-lg transition">
+        Sign In
+      </button>
+
+      <p id="error" class="text-red-400 text-sm mt-4 text-center hidden"></p>
+    </div>
   </div>
   <script type="module" src="../js/auth/login.js" defer></script>
 </body>

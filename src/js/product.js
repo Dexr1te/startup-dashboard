@@ -2,7 +2,6 @@
 $(document).ready(async function() {
     const product = JSON.parse(localStorage.getItem('product'));
 
-  // ===== Features Progress =====
   const progressPercent = product.totalFeatures > 0 
     ? Math.round((product.completedFeatures / product.totalFeatures) * 100) 
     : 0;
@@ -12,7 +11,6 @@ $(document).ready(async function() {
   $('#featuresProgress').css('width', progressPercent + '%');
   $('#progressPercentage').text(progressPercent + '%');
 
-  // ===== Features List (Visual Only) =====
   const featuresContainer = $('.features-container');
   if(featuresContainer.length){
     featuresContainer.empty();
@@ -27,7 +25,6 @@ $(document).ready(async function() {
     });
   }
 
-  // ===== Team Tasks =====
   const taskList = $('#taskList');
   taskList.empty();
   let totalTasks = 0, inProgress = 0, completed = 0;
@@ -52,7 +49,6 @@ $(document).ready(async function() {
 
 });
 
-// Функция для определения цвета приоритета
 function getPriorityColor(priority) {
   switch(priority) {
     case 'low': return 'bg-blue-500';

@@ -11,11 +11,9 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       await signOut(auth);
 
-      // чистим локальные данные
       localStorage.clear();
       sessionStorage.clear();
 
-      // редирект на логин
       window.location.replace('/src/components/login.html');
     } catch (err) {
       console.error('Logout error:', err);
