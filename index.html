@@ -1,19 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en"> 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Startup KPI Dashboard</title>
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./src/style.css">
 </head>
+<script>
+  const uid = localStorage.getItem('uid');
+  const isLoginPage = window.location.pathname.includes('login.html');
+
+  if (!uid && !isLoginPage) {
+    window.location.href = 'login.html';
+  }
+</script> 
 <body class="bg-gray-900 text-gray-100 font-sans">
 
   <div class="flex h-screen overflow-hidden">
+    <!-- Mobile Header -->
+  <header class="md:hidden fixed top-0 left-0 right-0 h-14 bg-gray-900 border-b border-gray-700 z-50 flex items-center px-4">
+    <button id="sidebarToggle" class="text-green-400 text-2xl mr-3">
+        <svg xmlns="http://www.w3.org/2000/svg"
+             class="h-6 w-6"
+             fill="none"
+             viewBox="0 0 24 24"
+             stroke="currentColor">
+          <path stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M3 9.75L12 4l9 5.75V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1V9.75z"/>
+        </svg>
+    </button>
+    <span class="font-semibold text-green-400">Startup KPI</span>
+  </header>
+
 
     <!-- Sidebar -->
-    <aside class="w-64 bg-gray-800 shadow-2xl rounded-2xl p-6 flex flex-col border-r border-gray-700">
-      <h1 class="text-2xl font-bold mb-8 text-green-400">Startup KPI</h1>
+    <aside id='sidebar' class="fixed md:static
+    top-14 md:top-0
+    left-0 z-40
+    w-64 h-full
+    bg-gray-800 shadow-2xl
+    p-6
+    border-r border-gray-700
+    transform -translate-x-full md:translate-x-0
+    transition-transform duration-300 ease-in-out">
+    <button id="sidebarToggle" class="text-left">
+      <h1 class="text-2xl font-bold mb-8 text-green-400 flex items-center gap-2">
+        Startup KPI
+      </h1>
+    </button>
 
       <nav class="flex flex-col gap-4">
         <!-- Overview -->
@@ -51,7 +88,7 @@
     </aside>
 
     <!-- Main Content -->
-    <main class="flex-1 overflow-auto p-8 space-y-8">
+    <main class="flex-1 overflow-auto p-8 space-y-8 pt-20">
 
       <!-- Overview Module -->
       <section id="overview" class="module">
@@ -78,15 +115,82 @@
 
       <!-- Growth Module -->
       <section id="growth" class="module hidden">
-        <h2 class="text-2xl font-semibold mb-6 text-green-400">Growth & Users Analytics</h2>
-        <div class="flex gap-3 mb-4">
-          <button class="tab-btn bg-gray-700 px-4 py-2 rounded-lg hover:bg-green-900 hover:text-green-400 transition">Daily</button>
-          <button class="tab-btn bg-gray-700 px-4 py-2 rounded-lg hover:bg-green-900 hover:text-green-400 transition">Weekly</button>
-          <button class="tab-btn bg-gray-700 px-4 py-2 rounded-lg hover:bg-green-900 hover:text-green-400 transition">Monthly</button>
+
+        <h2 class="text-2xl font-semibold mb-2 text-green-400">
+          Growth & Users Analytics
+        </h2>
+        <p class="text-gray-400 mb-6">
+          User activity, engagement and acquisition performance
+        </p>
+      
+        <!-- KPI -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div class="bg-gray-800 rounded-xl p-6 border-l-4 border-green-400">
+            <p class="text-gray-400 text-sm">Active Users</p>
+            <p id="activeUsers" class="text-2xl font-bold flex items-center gap-2">
+              <span></span>
+              <span id="activeChange" class="text-green-400 text-sm">↑ 8%</span>
+            </p>
+            <p class="text-xs text-gray-500 mt-1">Currently engaged</p>
+          </div>
+      
+          <div class="bg-gray-800 rounded-xl p-6 border-l-4 border-red-400">
+            <p class="text-gray-400 text-sm">Inactive Users</p>
+            <p id="inactiveUsers" class="text-2xl font-bold text-red-400"></p>
+            <p class="text-xs text-gray-500 mt-1">Churned users</p>
+          </div>
+      
+          <div class="bg-gray-800 rounded-xl p-6 border-l-4 border-green-400">
+            <p class="text-gray-400 text-sm">Engagement Rate</p>
+            <p class="text-2xl font-bold">
+              <span id="activeRate">0</span>%
+            </p>
+            <p class="text-xs text-gray-500 mt-1">Active / Total</p>
+          </div>
         </div>
-        <div class="bg-gray-800 shadow rounded-xl p-6 h-64 flex items-center justify-center border-l-4 border-green-400">
-          <p class="text-gray-400">[Charts Placeholder]</p>
+      
+        <!-- Tabs + Filter -->
+        <div class="flex flex-wrap items-center gap-4 mb-6">
+          <div class="flex gap-2">
+            <button class="tab-btn bg-green-900 text-green-400 px-4 py-2 rounded-lg">Daily</button>
+            <button class="tab-btn bg-gray-700 px-4 py-2 rounded-lg hover:bg-green-900 hover:text-green-400">Weekly</button>
+            <button class="tab-btn bg-gray-700 px-4 py-2 rounded-lg hover:bg-green-900 hover:text-green-400">Monthly</button>
+          </div>
+      
+          <select id="sourceFilter" class="ml-auto bg-gray-700 px-4 py-2 rounded-lg">
+            <option value="all">All Sources</option>
+          </select>
         </div>
+      
+        <!-- Chart -->
+        <div class="bg-gray-800 rounded-xl p-6 h-72 border-l-4 border-green-400 mb-10">
+          <p class="text-sm text-gray-400 mb-3">
+            New users growth over selected period
+          </p>
+      
+          <div id="growthChart" class="h-56 flex items-end gap-2"></div>
+      
+          <div class="flex gap-4 mt-4 text-sm text-gray-400">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 bg-green-400 rounded"></span>
+              New users
+            </div>
+          </div>
+        </div>
+      
+        <!-- Sources -->
+        <div class="bg-gray-800 rounded-xl p-6 border-l-4 border-green-400 mb-6">
+          <h3 class="text-green-400 font-semibold mb-4">
+            Acquisition Channels
+          </h3>
+          <ul id="sourcesList" class="space-y-2 text-sm"></ul>
+        </div>
+      
+        <!-- Mini Insight Block -->
+        <div class="bg-gray-800 rounded-xl p-4 border-l-4 border-yellow-400 text-gray-300 text-sm">
+          💡 Insight: Ads bring the most users, but Organic users are more engaged.
+        </div>
+      
       </section>
 
       <!-- Revenue Module -->
@@ -114,16 +218,84 @@
 
       <!-- Product Module -->
       <section id="product" class="module hidden">
-        <h2 class="text-2xl font-semibold mb-6 text-green-400">Product & Team Metrics</h2>
-        <div class="bg-gray-800 shadow rounded-xl p-6 hover:shadow-lg transition border-l-4 border-green-400">
-          <p class="text-gray-400 mb-2">Completed Features: <span id="completedFeatures">0</span> / <span id="totalFeatures">0</span></p>
-          <div class="bg-gray-700 h-4 w-full rounded-full overflow-hidden">
-            <div id="featuresProgress" class="bg-green-400 h-4 w-0 rounded-full transition-all"></div>
+        <!-- Header -->
+        <div class="mb-6">
+          <h2 class="text-xl md:text-2xl font-bold text-green-400">Product & Team Metrics</h2>
+          <p class="text-sm md:text-base text-gray-400">Track development progress and tasks</p>
+        </div>
+
+        <!-- Development Progress -->
+        <div class="bg-gray-800 rounded-xl p-4 md:p-6 mb-6">
+          <h3 class="text-lg md:text-xl font-semibold mb-2">Development Progress</h3>
+          <div class="flex justify-between text-xs md:text-sm mb-2">
+            <span>Completed: <span id="completedFeatures" class="font-bold">3</span></span>
+            <span>Target: <span id="totalFeatures" class="font-bold">10</span></span>
+          </div>
+          <div class="h-3 md:h-4 bg-gray-700 rounded-full overflow-hidden">
+            <div id="featuresProgress" class="h-full bg-green-500 rounded-full transition-all duration-500" style="width: 30%"></div>
+          </div>
+          <div class="text-center mt-1 md:mt-2 text-xs md:text-sm text-gray-400">
+            <span id="progressPercentage">30%</span> complete
           </div>
         </div>
-        <div class="mt-6 bg-gray-800 shadow rounded-xl p-6 hover:shadow-lg transition border-l-4 border-green-400">
-          <p class="text-gray-400 mb-2">Team Tasks:</p>
-          <ul id="taskList" class="list-disc ml-6 space-y-1"></ul>
+
+        <!-- Features Section -->
+        <div class="bg-gray-700 rounded-xl p-4 md:p-6 mb-6">
+          <h3 class="text-lg md:text-xl font-semibold mb-3">Features</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            <div class="bg-gray-600 rounded-lg p-2 text-gray-100 flex justify-between items-center">
+              <span>Login System</span>
+              <span class="text-xs bg-yellow-500 px-2 py-0.5 rounded-full">Medium</span>
+            </div>
+            <div class="bg-gray-600 rounded-lg p-2 text-gray-100 flex justify-between items-center">
+              <span>Analytics Dashboard</span>
+              <span class="text-xs bg-green-500 px-2 py-0.5 rounded-full">High</span>
+            </div>
+            <div class="bg-gray-600 rounded-lg p-2 text-gray-100 flex justify-between items-center">
+              <span>Payment Integration</span>
+              <span class="text-xs bg-red-500 px-2 py-0.5 rounded-full">High</span>
+            </div>
+            <div class="bg-gray-600 rounded-lg p-2 text-gray-100 flex justify-between items-center">
+              <span>Profile Management</span>
+              <span class="text-xs bg-blue-500 px-2 py-0.5 rounded-full">Low</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team Tasks Section -->
+        <div class="bg-gray-700 rounded-xl p-4 md:p-6">
+          <h3 class="text-lg md:text-xl font-semibold mb-3">Team Tasks</h3>
+
+          <div id="taskList" class="space-y-2 md:space-y-3 mb-4 md:mb-6">
+            <div class="bg-gray-600 rounded-lg p-2 text-gray-100 flex justify-between items-center">
+              <span>Design Landing Page</span>
+              <span class="text-xs bg-yellow-400 px-2 py-0.5 rounded-full">Medium</span>
+            </div>
+            <div class="bg-gray-600 rounded-lg p-2 text-gray-100 flex justify-between items-center">
+              <span>Implement Auth Flow</span>
+              <span class="text-xs bg-red-500 px-2 py-0.5 rounded-full">High</span>
+            </div>
+            <div class="bg-gray-600 rounded-lg p-2 text-gray-100 flex justify-between items-center">
+              <span>Setup Database</span>
+              <span class="text-xs bg-green-400 px-2 py-0.5 rounded-full">Low</span>
+            </div>
+          </div>
+
+          <!-- Tasks Statistics -->
+          <div class="grid grid-cols-3 gap-2 md:gap-4 text-center">
+            <div class="bg-gray-900 p-2 md:p-4 rounded-lg">
+              <div id="totalTasks" class="text-lg md:text-2xl font-bold">3</div>
+              <div class="text-xs md:text-sm text-gray-400">Total Tasks</div>
+            </div>
+            <div class="bg-gray-900 p-2 md:p-4 rounded-lg">
+              <div id="inProgressTasks" class="text-lg md:text-2xl font-bold text-yellow-400">1</div>
+              <div class="text-xs md:text-sm text-gray-400">In Progress</div>
+            </div>
+            <div class="bg-gray-900 p-2 md:p-4 rounded-lg">
+              <div id="completedTasks" class="text-lg md:text-2xl font-bold text-green-400">1</div>
+              <div class="text-xs md:text-sm text-gray-400">Completed</div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -132,21 +304,34 @@
 
   <!-- jQuery -->
   <script>
-    $(document).ready(function(){
-      $('.nav-link').on('click', function() {
+    $(document).ready(function () {
+  
+      // Sidebar toggle
+      $('#sidebarToggle').on('click', function () {
+        $('#sidebar').toggleClass('-translate-x-full');
+      });
+  
+      // Навигация
+      $('.nav-link').on('click', function () {
         const target = $(this).data('target');
         $('.module').addClass('hidden');
         $('#' + target).removeClass('hidden');
+  
+        // Закрываем sidebar на мобилке
+        if (window.innerWidth < 768) {
+          $('#sidebar').addClass('-translate-x-full');
+        }
       });
+  
     });
   </script>
+  
 
   <!-- Modules JS -->
-  <script src="js/storage.js"></script>
-  <script src="js/overview.js"></script>
-  <script src="js/growth.js"></script>
-  <script src="js/revenue.js"></script>
-  <script src="js/product.js"></script>
-
+  <script type="module" src="./src/js/storage.js"></script>
+  <script type="module" src="./src/js/overview.js"></script>
+  <script type="module" src="./src/js/growth.js"></script>
+  <script type="module" src="./src/js/revenue.js"></script>
+  <script type="module" src="./src/js/product.js"></script>
 </body>
 </html>
